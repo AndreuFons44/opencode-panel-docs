@@ -28,8 +28,8 @@ jobs:
     steps:
       - uses: actions/checkout@v5
 
-      # Mientras el plugin sea privado hace falta el secreto PLUGIN_TOKEN (token de solo lectura del
-      # repositorio del plugin). Cuando sea público, sobra.
+      # El plugin es público y no hace falta token. Si vuelve a ser privado, crear el secreto
+      # PLUGIN_TOKEN (token de solo lectura del repositorio del plugin).
       - name: Documentación del plugin
         uses: actions/checkout@v5
         with:

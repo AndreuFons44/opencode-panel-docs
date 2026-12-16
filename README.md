@@ -16,9 +16,9 @@ las versiones), los adapta con `preparar.mjs`, genera la web y la publica. Se la
 - cada día a las 5:17 (UTC);
 - con cada cambio en este repositorio.
 
-Mientras el plugin sea privado, la acción necesita el secreto `PLUGIN_TOKEN`: un token *fine-grained*
-de GitHub con acceso de solo lectura (*Contents: Read-only*) al repositorio `opencode-panel-plugin`.
-Cuando el plugin sea público, se puede borrar.
+El plugin es público, así que la acción no necesita ningún token. Si algún día vuelve a ser privado,
+hay que crear el secreto `PLUGIN_TOKEN`: un token *fine-grained* de GitHub con acceso de solo lectura
+(*Contents: Read-only*) a `opencode-panel-plugin`.
 
 ## Qué hay aquí
 
