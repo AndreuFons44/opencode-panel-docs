@@ -1,0 +1,68 @@
+name: Web
+
+# Genera la web con la documentación del plugin (rama main, la de las versiones) y la publica en
+# GitHub Pages. Se lanza a mano (Actions › Web › Run workflow), cada día y con cada cambio aquí.
+on:
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: Rama o etiqueta del plugin de la que sacar la documentación
+        default: main
+  schedule:
+    - cron: "17 5 * * *"
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  generar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # Mientras el plugin sea privado hace falta el secreto PLUGIN_TOKEN (token de solo lectura del
+      # repositorio del plugin). Cuando sea público, sobra.
+      - name: Documentación del plugin
+        uses: actions/checkout@v4
+        with:
+          repository: AndreuFons44/opencode-panel-plugin
+          ref: ${{ inputs.ref || 'main' }}
+          token: ${{ secrets.PLUGIN_TOKEN || github.token }}
+          path: plugin
+          sparse-checkout: |
+            docs
+            README.md
+          sparse-checkout-cone-mode: false
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - run: pip install -r requirements.txt
+      - run: python preparar.py plugin
+      - run: mkdocs build --strict
+        env:
+          NO_MKDOCS_2_WARNING: "1"
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  publicar:
+    needs: generar
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - id: pages
+        uses: actions/deploy-pages@v4
