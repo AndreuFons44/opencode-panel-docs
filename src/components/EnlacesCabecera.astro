@@ -1,0 +1,41 @@
+---
+// Enlaces de la cabecera (Documentación y Descargar) delante de los iconos de siempre
+import Default from "@astrojs/starlight/components/SocialIcons.astro"
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, "")
+const enlaces = [
+  { texto: "Documentación", href: `${base}/empezar/instalacion/` },
+  { texto: "Dónde está cada cosa", href: `${base}/indice/` },
+  { texto: "Descargar", href: "https://github.com/AndreuFons44/opencode-panel-plugin/releases/latest/download/opencode-panel.zip", principal: true },
+]
+const actual = Astro.url.pathname
+---
+
+<nav class="enlaces" aria-label="Principal">
+  {enlaces.map((e) => (
+    <a href={e.href} class:list={{ principal: e.principal, actual: !e.principal && actual.startsWith(e.href) }}>
+      {e.texto}
+    </a>
+  ))}
+</nav>
+<Default />
+
+<style>
+  .enlaces { display: flex; align-items: center; gap: 1.25rem; margin-inline-end: 0.75rem; }
+  .enlaces a {
+    color: var(--sl-color-gray-2);
+    text-decoration: none;
+    font-size: var(--sl-text-sm);
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .enlaces a:hover, .enlaces a.actual { color: var(--sl-color-white); }
+  .enlaces a.principal {
+    background: var(--sl-color-accent);
+    color: #fff;
+    padding: 0.35rem 0.9rem;
+    border-radius: 999px;
+  }
+  .enlaces a.principal:hover { filter: brightness(1.1); }
+  @media (max-width: 72rem) { .enlaces a:not(.principal) { display: none; } }
+</style>

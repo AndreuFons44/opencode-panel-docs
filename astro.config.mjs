@@ -18,6 +18,7 @@ export default defineConfig({
       favicon: "/favicon.svg",
       social: [{ icon: "github", label: "GitHub", href: PLUGIN }],
       customCss: ["./src/styles/marca.css"],
+      components: { SocialIcons: "./src/components/EnlacesCabecera.astro" },
       lastUpdated: false,
       pagination: true,
       // El menú lateral sale de docs/menu.json del plugin (lo escribe preparar.mjs)

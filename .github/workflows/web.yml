@@ -6,8 +6,8 @@ on:
   workflow_dispatch:
     inputs:
       ref:
-        description: Rama o etiqueta del plugin de la que sacar la documentación
-        default: main
+        description: Rama o etiqueta del plugin (vacío = la variable PLUGIN_REF, o main)
+        default: ""
   schedule:
     - cron: "17 5 * * *"
   push:
