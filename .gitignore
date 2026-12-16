@@ -3,4 +3,6 @@ dist/
 .astro/
 plugin/
 public/img/
-src/content/docs/*.md
+src/content/docs/*
+!src/content/docs/index.mdx
+src/menu.generado.json

@@ -1,6 +1,7 @@
 // @ts-check
 import { defineConfig } from "astro/config"
 import starlight from "@astrojs/starlight"
+import menu from "./src/menu.generado.json" with { type: "json" }
 
 const PLUGIN = "https://github.com/AndreuFons44/opencode-panel-plugin"
 
@@ -19,20 +20,10 @@ export default defineConfig({
       customCss: ["./src/styles/marca.css"],
       lastUpdated: false,
       pagination: true,
+      // El menú lateral sale de docs/menu.json del plugin (lo escribe preparar.mjs)
       sidebar: [
-        { label: "Empezar", items: [
-          { label: "Instalación", slug: "instalacion" },
-          { label: "Dónde está cada cosa", slug: "indice" },
-        ] },
-        { label: "Guía", items: [
-          { label: "Secciones del panel", slug: "secciones" },
-          { label: "Ajustes", slug: "ajustes" },
-          { label: "Barra de conversación", slug: "barra-conversacion" },
-        ] },
-        { label: "Colaborar", items: [
-          { label: "Desarrollo", slug: "desarrollo" },
-          { label: "Versiones", link: `${PLUGIN}/releases`, attrs: { target: "_blank" } },
-        ] },
+        ...menu,
+        { label: "Versiones y descargas", link: `${PLUGIN}/releases`, attrs: { target: "_blank" } },
       ],
     }),
   ],

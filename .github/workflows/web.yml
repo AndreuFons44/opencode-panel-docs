@@ -1,6 +1,6 @@
 name: Web
 
-# Genera la web con la documentación del plugin (rama main, la de las versiones) y la publica en
+# Genera la web con la documentación del plugin (de serie, rama main: la de las versiones) y la publica en
 # GitHub Pages. Se lanza a mano (Actions › Web › Run workflow), cada día y con cada cambio aquí.
 on:
   workflow_dispatch:
@@ -34,7 +34,8 @@ jobs:
         uses: actions/checkout@v5
         with:
           repository: AndreuFons44/opencode-panel-plugin
-          ref: ${{ inputs.ref || 'main' }}
+          # A mano se elige la rama; si no, la variable PLUGIN_REF del repositorio, o main
+          ref: ${{ inputs.ref || vars.PLUGIN_REF || 'main' }}
           token: ${{ secrets.PLUGIN_TOKEN || github.token }}
           path: plugin
           sparse-checkout: |
