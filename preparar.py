@@ -17,7 +17,9 @@ plugin = Path(sys.argv[1])
 web = Path(__file__).parent / "web"
 shutil.rmtree(web, ignore_errors=True)
 shutil.copytree(plugin / "docs", web)
-shutil.copytree(Path(__file__).parent / "extra", web, dirs_exist_ok=True)
+extra = Path(__file__).parent / "extra"  # archivos propios de la web, si hay
+if extra.exists():
+    shutil.copytree(extra, web, dirs_exist_ok=True)
 
 
 def limpiar(texto: str) -> str:

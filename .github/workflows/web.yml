@@ -26,12 +26,12 @@ jobs:
   generar:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       # Mientras el plugin sea privado hace falta el secreto PLUGIN_TOKEN (token de solo lectura del
       # repositorio del plugin). Cuando sea público, sobra.
       - name: Documentación del plugin
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
         with:
           repository: AndreuFons44/opencode-panel-plugin
           ref: ${{ inputs.ref || 'main' }}
@@ -42,7 +42,7 @@ jobs:
             README.md
           sparse-checkout-cone-mode: false
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
           cache: pip
