@@ -1,0 +1,54 @@
+---
+title: opencode-panel
+description: Panel lateral para opencode 2 con el modelo, el contexto, los límites de uso y lo que está haciendo la IA.
+template: splash
+hero:
+  title: Todo lo que pasa en opencode, de un vistazo
+  tagline: Un panel lateral y una barra encima del cuadro de texto con el modelo, el contexto, tus límites de uso y lo que la IA está haciendo ahora mismo.
+  image:
+    html: '<img class="portada" src="/opencode-panel-docs/img/vista-general.png" alt="opencode con el panel a la derecha y la barra de conversación encima del cuadro de texto" width="1426" height="893" />'
+  actions:
+    - text: Descargar
+      link: https://github.com/AndreuFons44/opencode-panel-plugin/releases/latest/download/opencode-panel.zip
+      icon: download
+      variant: primary
+    - text: Cómo instalarlo
+      link: /opencode-panel-docs/instalacion/
+      icon: right-arrow
+      variant: minimal
+---
+
+import { Card, CardGrid, LinkCard } from "@astrojs/starlight/components"
+
+## Qué te enseña
+
+<CardGrid>
+  <Card title="Modelo y contexto" icon="puzzle">
+    Con qué modelo trabajas y cuánto contexto llevas, con un desglose por categorías al estilo de
+    `/context` de Claude Code.
+  </Card>
+  <Card title="Límites de uso" icon="warning">
+    Cuánto te queda de las ventanas de 5 h y semanal de Claude, y cuándo se reinician.
+  </Card>
+  <Card title="Consumo y velocidad" icon="rocket">
+    Tokens, acierto de caché, tok/s e historial de los últimos turnos.
+  </Card>
+  <Card title="Herramientas, MCP y skills" icon="setting">
+    Qué se ha usado en la sesión, qué ha fallado y qué está en marcha.
+  </Card>
+  <Card title="En segundo plano y tareas" icon="list-format">
+    Los subagentes y comandos que corren por detrás, y la lista de tareas del modelo.
+  </Card>
+  <Card title="Barra de conversación" icon="seti:notebook">
+    Modelo, contexto y estado justo encima del cuadro de texto, con el color del proveedor al trabajar.
+  </Card>
+</CardGrid>
+
+## Empieza
+
+<CardGrid>
+  <LinkCard title="Instalación" description="Descarga el zip, descomprímelo en la carpeta de plugins y listo." href="/opencode-panel-docs/instalacion/" />
+  <LinkCard title="Ajustes" description="/panel-settings: qué secciones se ven, en qué orden y cómo." href="/opencode-panel-docs/ajustes/" />
+  <LinkCard title="Secciones del panel" description="Qué significa cada fila del panel." href="/opencode-panel-docs/secciones/" />
+  <LinkCard title="Dónde está cada cosa" description="Una lista de «Quiero…» con dónde se encuentra." href="/opencode-panel-docs/indice/" />
+</CardGrid>

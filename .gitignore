@@ -1,4 +1,6 @@
-web/
-site/
+node_modules/
+dist/
+.astro/
 plugin/
-__pycache__/
+public/img/
+src/content/docs/*.md
